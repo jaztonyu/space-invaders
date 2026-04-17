@@ -7,7 +7,10 @@ ctx.fillRect(0, 0, canvas.width, canvas.height);
 const enemyWidth = 30;
 const enemyHeight = 30;
 
-let playerX = canvas.width / 2;
+const playerWidth = 50;
+const playerHeight = 50;
+
+let playerX = canvas.width / 2 - playerWidth / 2;
 const playerY = canvas.height - 60;
 
 let enemies = []
@@ -26,7 +29,8 @@ function drawEnemies(){
 }
 
 function drawPlayer(){
-    
+    ctx.fillStyle = "#00fff2";
+    ctx.fillRect(playerX, playerY, playerWidth, playerHeight);
 }
 
 function updateEnemies(){
@@ -39,10 +43,18 @@ function gameLoop(){
     ctx.fillStyle = "#474646"
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     drawEnemies();
+    drawPlayer();
     updateEnemies();
     requestAnimationFrame(gameLoop);
 }
-
+document.addEventListener('keydown', function(event){
+    if (event.key === 'ArrowLeft'){
+        playerX -= 15;
+    }
+    if (event.key === 'ArrowRight'){
+        playerX += 15;
+    }
+})
 setInterval(createEnemy, 200)
 
 gameLoop()
