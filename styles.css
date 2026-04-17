@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#startMessage,
+#stopMessage {
+  color: #fff;
+  font-size: 24px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+}
+
+#startMessage {
+  display: block;
+}
+
+#restartButton {
+  display: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  background-color: #333;
+  color: #fff;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#score {
+  color: #fff;
+  font-size: 24px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
