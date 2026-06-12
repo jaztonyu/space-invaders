@@ -10,6 +10,10 @@ const enemyHeight = 30;
 const playerWidth = 50;
 const playerHeight = 50;
 
+const stopMessage = document.getElementById('stopMessage');
+const startMessage = document.getElementById('startMessage');
+const restartButton = document.getElementById('restartButton');
+
 let gameStart = false;
 let gameOver = false;
 
@@ -50,9 +54,26 @@ function gameLoop(){
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     drawEnemies();
     drawPlayer();
-    updateEnemies();
-    requestAnimationFrame(gameLoop);
+    if (gameOver == false){
+        updateEnemies();
+        requestAnimationFrame(gameLoop);
+    }
+    else{
+        restartButton.style.display = "block";
+    }
 }
+
+function restartGame(){
+    startMessage.style.display = "block";
+    stopMessage.style.display = "none";
+    enemies = []                                
+    playerX = canvas.width / 2 - playerWidth / 2;
+    ctx.fillStyle = "#474646"
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    restartButton.style.display = "none";
+    gameStart = false;
+}
+
 document.addEventListener('keydown', function(event){
     if (event.key === 'ArrowLeft'){
         playerX -= 30;
@@ -69,6 +90,14 @@ document.addEventListener('keydown', function(event){
     if (event.key === 'Enter' && !gameStart){
         gameStart = true;
         gameLoop()
+        setInterval(createEnemy, 200);
+        startMessage.style.display = "none";
+        stopMessage.style.display = "block";
+    }
+    if (event.key === 'Escape'){
+        restartGame()
     }
 })
-setInterval(createEnemy, 200)
+document.addEventListener('click', function(){
+    restartGame();
+})
